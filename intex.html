@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL — Intelligent Solutions</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #080d18;
+      color: white;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 8%;
+      border-bottom: 1px solid #263247;
+    }
+    .logo { font-size: 30px; font-weight: bold; color: #56d6c2; }
+    nav a {
+      color: #dce5f2;
+      text-decoration: none;
+      margin-left: 24px;
+    }
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 10%;
+      background: radial-gradient(ellipse at top right, #173b50, #080d18 65%);
+    }
+    .hero p { color: #56d6c2; letter-spacing: 3px; }
+    h1 { font-size: clamp(42px, 8vw, 76px); margin: 24px 0; }
+    .description { color: #aab8ca; max-width: 620px; line-height: 1.8; }
+    .button {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 15px 28px;
+      background: #56d6c2;
+      color: #08121d;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      width: fit-content;
+    }
+    section { padding: 70px 10%; }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .service {
+      padding: 28px;
+      background: #111c2d;
+      border: 1px solid #263247;
+      border-radius: 10px;
+    }
+    .service p { color: #aab8ca; margin-top: 12px; line-height: 1.6; }
+    footer { padding: 30px 10%; color: #8998ac; border-top: 1px solid #263247; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AL.</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p>INTELLIGENT SOLUTIONS. GLOBAL OPPORTUNITIES.</p>
+      <h1>Building a Smarter<br>Business World.</h1>
+      <div class="description">
+        AL is an AI-powered international service platform
+        delivering digital, technological, business and
+        industrial solutions.
+      </div>
+      <a class="button" href="#services">Explore Our Services</a>
+    </div>
+
+    <section id="services">
+      <h2>Our Six Divisions</h2>
+      <div class="services">
+        <div class="service"><h3>Digital & Creative</h3><p>Design, branding and digital content.</p></div>
+        <div class="service"><h3>Technology & Software</h3><p>Websites, software and applications.</p></div>
+        <div class="service"><h3>AI & Automation</h3><p>AI systems and intelligent workflows.</p></div>
+        <div class="service"><h3>International B2B & Trade</h3><p>Global sourcing and trade facilitation.</p></div>
+        <div class="service"><h3>Corporate & Business</h3><p>Research, planning and business intelligence.</p></div>
+        <div class="service"><h3>Industrial & Technical</h3><p>Technical documentation and industrial solutions.</p></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>One Platform. Six Divisions. Intelligent Operations.</h2>
+      <p class="description">AL connects customers with coordinated AI-powered service operations through one integrated platform.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 AL — Business Platform. All rights reserved.</footer>
+</body>
+</html>
