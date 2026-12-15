@@ -424,7 +424,14 @@ if (refreshError || !refreshData.session) {
   return;
 }
 
+await db.auth.refreshSession();
+
 const { data, error } = await db.functions.invoke(
+  "AL-ai-core",
+  {
+    body: { requirement: requirement }
+  }
+);
   "AL-ai-core",
   {
     body: { requirement: requirement }
