@@ -161,11 +161,7 @@ loginForm.addEventListener("submit", async function(event) {
 });
 
 async function showDashboard(user) {
-  document.getElementById("authSection").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-
-  document.getElementById("welcomeText").textContent =
-    "Signed in as " + user.email;
+  
 
   document.getElementById("profileEmail").value = user.email;
 
