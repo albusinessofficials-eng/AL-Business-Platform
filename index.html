@@ -346,5 +346,58 @@ footer {
   <p>Intelligent Solutions. Global Opportunities.</p>
 </footer>
 
+<section id="enquiry" style="background:#0e1a2b;padding:70px 8%;">
+  <div style="max-width:700px;margin:auto;">
+    <div class="tag">WORK WITH AL</div>
+    <h2 class="section-heading">Submit Your Enquiry</h2>
+    <p class="section-intro">
+      Tell us what you need. Our team of AI systems is being developed
+      to analyse and route your request.
+    </p>
+
+    <form id="enquiryForm" style="display:grid;gap:16px;">
+      <input required name="name" placeholder="Your full name"
+        style="padding:15px;border-radius:6px;border:1px solid #40536b;background:#111f32;color:white;">
+
+      <input required type="email" name="email" placeholder="Your email address"
+        style="padding:15px;border-radius:6px;border:1px solid #40536b;background:#111f32;color:white;">
+
+      <input required name="country" placeholder="Your country"
+        style="padding:15px;border-radius:6px;border:1px solid #40536b;background:#111f32;color:white;">
+
+      <select required name="division"
+        style="padding:15px;border-radius:6px;border:1px solid #40536b;background:#111f32;color:white;">
+        <option value="">Select a division</option>
+        <option>Digital & Creative</option>
+        <option>Technology & Software</option>
+        <option>AI & Automation</option>
+        <option>International B2B & Trade</option>
+        <option>Corporate & Business</option>
+        <option>Industrial & Technical</option>
+      </select>
+
+      <textarea required name="requirements" rows="6"
+        placeholder="Describe your project or requirements"
+        style="padding:15px;border-radius:6px;border:1px solid #40536b;background:#111f32;color:white;font-family:Arial;"></textarea>
+
+      <button type="submit"
+        style="padding:16px;background:#42d6c5;color:#07131e;border:0;border-radius:6px;font-weight:bold;font-size:16px;">
+        Submit Enquiry
+      </button>
+    </form>
+
+    <p id="formMessage" style="margin-top:15px;color:#42d6c5;"></p>
+  </div>
+</section>
+
+<script>
+document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  document.getElementById("formMessage").textContent =
+    "Thank you! The enquiry form is ready for database connection.";
+  this.reset();
+});
+</script>
+  
 </body>
 </html>
