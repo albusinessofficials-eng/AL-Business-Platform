@@ -72,6 +72,12 @@ button{
   <div id="dashboard" class="hidden">
     <h2>Welcome to AL</h2>
     <p class="subtitle" id="welcomeText"></p>
+    <div style="margin-top:25px;text-align:left">
+  <h3>My Profile</h3>
+  <input id="profileName" type="text" placeholder="Full Name">
+  <input id="profileEmail" type="email" placeholder="Email Address" disabled>
+  <button type="button" onclick="saveProfile()">Save Profile</button>
+    </div>
     <button onclick="signOut()" class="secondary">Sign Out</button>
   </div>
 
@@ -159,14 +165,58 @@ loginForm.addEventListener("submit", async function(event) {
   showDashboard(data.user);
 });
 
-function showDashboard(user) {
+async function showDashboard(user) {
+  document.getElementById("authSection").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("welcomeText").textContent =
+    "Signed in as " + user.email;
+
+  document.getElementById("profileEmail").value = user.email;
+
+  const { data, error } = await alDatabase
+    .from("customer_profiles")
+    .select("full_name")
+    .eq("id", user.id)
+    .single();
+
+  if (!error && data) {
+    document.getElementById("profileName").value = data.full_name;
+  }
+}
   document.getElementById("authSection").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
   document.getElementById("welcomeText").textContent =
     "Signed in as " + user.email;
   message.textContent = "";
 }
+async function saveProfile() {
+  const userResult = await alDatabase.auth.getUser();
+  const user = userResult.data.user;
 
+  if (!user) {
+    alert("Please login again.");
+    return;
+  }
+
+  const fullName = document.getElementById("profileName").value.trim();
+
+  if (!fullName) {
+    alert("Please enter your full name.");
+    return;
+  }
+
+  const { error } = await alDatabase
+    .from("customer_profiles")
+    .update({ full_name: fullName })
+    .eq("id", user.id);
+
+  if (error) {
+    alert("Error: " + error.message);
+  } else {
+    alert("Profile saved successfully!");
+  }
+}
 async function signOut() {
   const { error } = await alDatabase.auth.signOut();
   if (error) {
