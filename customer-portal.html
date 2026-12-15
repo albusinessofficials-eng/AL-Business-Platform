@@ -150,6 +150,7 @@ signupForm.addEventListener("submit", async function(event) {
 
 loginForm.addEventListener("submit", async function(event) {
   event.preventDefault();
+
   message.textContent = "Signing in...";
 
   const { data, error } = await alDatabase.auth.signInWithPassword({
@@ -158,11 +159,12 @@ loginForm.addEventListener("submit", async function(event) {
   });
 
   if (error) {
-    message.textContent = error.message;
+    message.textContent = "Login error: " + error.message;
     return;
   }
 
-  showDashboard(data.user);
+  message.textContent = "Login successful!";
+  await showDashboard(data.user);
 });
 
 async function showDashboard(user) {
