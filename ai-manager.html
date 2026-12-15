@@ -160,7 +160,6 @@ pre {
   <!-- AI TASK CREATION -->
   <div class="panel">
     <h2>AI Task Creation</h2>
-
     <input id="taskTitle" placeholder="Task title">
 
     <select id="division">
@@ -213,24 +212,18 @@ pre {
 </div>
 
 <script>
-const AL_SUPABASE_URL = 
+const AL_SUPABASE_URL =
   "https://nkjdunpwirpmcnboqgei.supabase.co";
 
-  
-  
-
-const AL_SUPABASE_KEY =  "sb_publishable_gHEFasX69q78OuUBaOfTlA_gEud-gxN";
-  
+// IMPORTANT: Insert your existing Supabase publishable key here.
+const AL_SUPABASE_KEY =
+  "sb_publishable_gHEFasX69q78OuUBaOfTlA_gEud-gxN";
 
 const db = supabase.createClient(
   AL_SUPABASE_URL,
   AL_SUPABASE_KEY
 );
-const { data: { session } } = await db.auth.getSession();
 
-if (!session) {
-  window.location.href = "admin.html";
-}
 // VERIFY ADMIN
 async function verifyAdmin(user) {
   const { data, error } = await db
@@ -241,7 +234,7 @@ async function verifyAdmin(user) {
 
   if (error || !data) {
     document.getElementById("loginMessage").textContent =
-      "Access denied. Administrator account required.";
+      error ? error.message : "Access denied. Administrator account required.";
 
     await db.auth.signOut();
     return false;
@@ -258,13 +251,11 @@ async function loadTasks() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    document.getElementById("taskList").textContent =
-      error.message;
+    document.getElementById("taskList").textContent = error.message;
     return;
   }
 
-  document.getElementById("totalTasks").textContent =
-    data.length;
+  document.getElementById("totalTasks").textContent = data.length;
 
   document.getElementById("pendingTasks").textContent =
     data.filter(t => t.status === "Pending").length;
@@ -315,37 +306,33 @@ async function openDashboard(user) {
 }
 
 // LOGIN
-window.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("loginButton").addEventListener(
-    "click",
-    async function() {
-      const message = document.getElementById("loginMessage");
-      message.textContent = "Signing in...";
+document.getElementById("loginButton").addEventListener(
+  "click",
+  async function() {
+    const message = document.getElementById("loginMessage");
+    const button = document.getElementById("loginButton");
 
+    button.disabled = true;
+    message.textContent = "Signing in...";
+
+    try {
       const { data, error } = await db.auth.signInWithPassword({
         email: document.getElementById("email").value.trim(),
         password: document.getElementById("password").value
       });
 
-      if (error) {
-        message.textContent = error.message;
-        return;
-      }
+      if (error) throw error;
 
       await openDashboard(data.user);
-    }
-  );
 
-
-    if (error) {
+    } catch (error) {
       message.textContent = error.message;
-      return;
+    } finally {
+      button.disabled = false;
     }
-
-    await openDashboard(data.user);
   }
 );
-  });
+
 // CREATE AI TASK
 document.getElementById("createTask").addEventListener(
   "click",
@@ -429,21 +416,14 @@ document.getElementById("runAI").addEventListener(
     resultBox.textContent = "";
 
     try {
-      const { data: refreshData, error: refreshError } =
-  await db.auth.refreshSession();
+      const { data, error } = await db.functions.invoke(
+        "AL-ai-core",
+        {
+          body: { requirement: requirement }
+        }
+      );
 
-if (refreshError || !refreshData.session) {
-  alert("Your login session has expired. Please log in again.");
-  return;
-}
-
-const { data, error } = await db.functions.invoke("AL-ai-core", {
-  body: { requirement: requirement }
-});
-
-      if (error) {
-        throw error;
-      }
+      if (error) throw error;
 
       if (!data || !data.success) {
         throw new Error(
@@ -458,26 +438,27 @@ const { data, error } = await db.functions.invoke("AL-ai-core", {
 
     } catch (error) {
       message.textContent = "Error: " + error.message;
+    } finally {
+      button.disabled = false;
     }
-
-    button.disabled = false;
   }
 );
 
 // RESTORE EXISTING SESSION
-db.auth.getSession().then(async function(result) {
-  if (result.error) {
+(async function() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
     document.getElementById("loginMessage").textContent =
-      result.error.message;
+      error.message;
     return;
   }
 
-  if (result.data.session) {
-    await openDashboard(result.data.session.user);
+  if (data.session) {
+    await openDashboard(data.session.user);
   }
-});
+})();
 </script>
 
 </body>
-  </html>
-  
+</html>
