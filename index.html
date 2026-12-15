@@ -430,7 +430,7 @@ document.getElementById("enquiryForm").addEventListener("submit", async function
     form.reset();
 
   } catch (error) {
-    message.textContent = "Submission failed. Please try again.";
+    message.textContent = "Error: " + error.message;
     console.error("AL enquiry error:", error);
   }
 
