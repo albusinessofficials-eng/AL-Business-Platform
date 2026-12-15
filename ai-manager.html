@@ -414,12 +414,17 @@ document.getElementById("runAI").addEventListener(
     resultBox.textContent = "";
 
     try {
-      const { data, error } = await db.functions.invoke(
-        "AL-ai-core",
-        {
-          body: { requirement: requirement }
-        }
-      );
+      const { data: refreshData, error: refreshError } =
+  await db.auth.refreshSession();
+
+if (refreshError || !refreshData.session) {
+  alert("Your login session has expired. Please log in again.");
+  return;
+}
+
+const { data, error } = await db.functions.invoke("AL-ai-core", {
+  body: { requirement: requirement }
+});
 
       if (error) {
         throw error;
