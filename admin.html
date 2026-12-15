@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL | Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial;background:#080f1d;color:#f4f7fb}
+.container{max-width:1000px;margin:auto}
+.logo{font-size:36px;font-weight:bold;color:#42d6c5}
+.subtitle{color:#aebed0}
+.panel{background:#111f32;border:1px solid #263b50;border-radius:12px;padding:18px;margin:18px 0}
+input,button,select{width:100%;padding:13px;margin:8px 0;border-radius:6px;font-size:15px}
+input,select{background:#080f1d;color:white;border:1px solid #40536b}
+button{background:#42d6c5;color:#07131e;border:0;font-weight:bold;cursor:pointer}
+.secondary{background:#263b50;color:white}
+.card{border:1px solid #40536b;border-radius:8px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.card p{color:#aebed0}
+.hidden{display:none}
+.message{color:#42d6c5;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#172b40;padding:16px;border-radius:8px}
+.stat strong{display:block;font-size:25px;color:#42d6c5}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="logo">AL.</div>
+<p class="subtitle">Administrator Control Center</p>
+
+<div id="loginPanel" class="panel">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginButton">Login</button>
+<p id="loginMessage" class="message"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="panel">
+<h2>AL Admin Dashboard</h2>
+<p id="adminEmail" class="subtitle"></p>
+<button id="refreshButton">Refresh Dashboard</button>
+<button id="logoutButton" class="secondary">Sign Out</button>
+</div>
+
+<div class="grid">
+<div class="stat">Customer Enquiries<strong id="enquiryCount">0</strong></div>
+<div class="stat">Service Requests<strong id="requestCount">0</strong></div>
+</div>
+
+<div class="panel">
+<h2>Customer Enquiries</h2>
+<div id="enquiries">Loading...</div>
+</div>
+
+<div class="panel">
+<h2>Service Requests</h2>
+<div id="requests">Loading...</div>
+</div>
+</div>
+
+<p id="mainMessage" class="message"></p>
+</div>
+
+<script>
+const AL_SUPABASE_URL = "https://nkjdunpwirpmcnboqgei.supabase.co";
+const AL_SUPABASE_KEY = "sb_publishable_gHEFasX69q78OuUBaOfTlA_gEud-gxN";
+
+const db = supabase.createClient(AL_SUPABASE_URL, AL_SUPABASE_KEY);
+
+async function checkAdmin(user) {
+  const {data,error} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(error || !data) {
+    document.getElementById("loginMessage").textContent =
+      "Access denied. This account is not an AL administrator.";
+    await db.auth.signOut();
+    return false;
+  }
+  return true;
+}
+
+async function loadDashboard() {
+  document.getElementById("mainMessage").textContent = "Loading data...";
+
+  const {data: enquiries,error: enquiryError} = await db
+    .from("customer_enquiries")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(enquiryError) {
+    document.getElementById("enquiries").textContent =
+      "Enquiry error: " + enquiryError.message;
+  } else {
+    document.getElementById("enquiryCount").textContent = enquiries.length;
+    const area = document.getElementById("enquiries");
+    area.innerHTML = "";
+
+    if(enquiries.length === 0) area.textContent = "No enquiries yet.";
+
+    enquiries.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("strong");
+      title.textContent = item.customer_name;
+
+      const details = document.createElement("p");
+      details.textContent = item.email + " | " + item.country +
+        " | " + item.division;
+
+      const requirements = document.createElement("p");
+      requirements.textContent = item.requirements;
+
+      const status = document.createElement("p");
+      status.textContent = "Status: " + item.status;
+
+      card.append(title,details,requirements,status);
+      area.appendChild(card);
+    });
+  }
+
+  const {data: requests,error: requestError} = await db
+    .from("service_requests")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(requestError) {
+    document.getElementById("requests").textContent =
+      "Request error: " + requestError.message;
+  } else {
+    document.getElementById("requestCount").textContent = requests.length;
+    const area = document.getElementById("requests");
+    area.innerHTML = "";
+
+    if(requests.length === 0) area.textContent = "No service requests yet.";
+
+    requests.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("strong");
+      title.textContent = item.service_title;
+
+      const details = document.createElement("p");
+      details.textContent = item.division + " | Customer ID: " + item.customer_id;
+
+      const description = document.createElement("p");
+      description.textContent = item.description;
+
+      const status = document.createElement("p");
+      status.textContent = "Current status: " + item.status;
+
+      const select = document.createElement("select");
+      ["Submitted","Reviewing","Quoted","In Progress","Completed","Rejected"]
+        .forEach(value => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          if(value === item.status) option.selected = true;
+          select.appendChild(option);
+        });
+
+      const save = document.createElement("button");
+      save.textContent = "Update Status";
+      save.addEventListener("click", async () => {
+        save.disabled = true;
+        const {error} = await db
+          .from("service_requests")
+          .update({status:select.value})
+          .eq("id",item.id);
+
+        if(error) {
+          document.getElementById("mainMessage").textContent =
+            "Status update error: " + error.message;
+          save.disabled = false;
+        } else {
+          document.getElementById("mainMessage").textContent =
+            "Request status updated.";
+          await loadDashboard();
+        }
+      });
+
+      card.append(title,details,description,status,select,save);
+      area.appendChild(card);
+    });
+  }
+
+  document.getElementById("mainMessage").textContent = "";
+}
+
+async function openDashboard(user) {
+  const allowed = await checkAdmin(user);
+  if(!allowed) return;
+
+  document.getElementById("loginPanel").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("adminEmail").textContent = user.email;
+  await loadDashboard();
+}
+
+document.getElementById("loginButton").addEventListener("click",async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  document.getElementById("loginMessage").textContent = "Signing in...";
+
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+
+  if(error) {
+    document.getElementById("loginMessage").textContent = error.message;
+    return;
+  }
+
+  await openDashboard(data.user);
+});
+
+document.getElementById("refreshButton").addEventListener("click",loadDashboard);
+
+document.getElementById("logoutButton").addEventListener("click",async () => {
+  await db.auth.signOut();
+  location.reload();
+});
+
+db.auth.getSession().then(({data,error}) => {
+  if(error) {
+    document.getElementById("loginMessage").textContent = error.message;
+    return;
+  }
+  if(data.session) openDashboard(data.session.user);
+});
+</script>
+</body>
+</html>
