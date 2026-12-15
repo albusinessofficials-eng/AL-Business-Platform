@@ -178,13 +178,6 @@ async function showDashboard(user) {
   if (!error && data) {
     document.getElementById("profileName").value = data.full_name;
   }
-}
-  document.getElementById("authSection").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("welcomeText").textContent =
-    "Signed in as " + user.email;
-  message.textContent = "";
-}
 async function saveProfile() {
   const userResult = await alDatabase.auth.getUser();
   const user = userResult.data.user;
