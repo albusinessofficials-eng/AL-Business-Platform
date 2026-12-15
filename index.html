@@ -390,14 +390,56 @@ footer {
   </div>
 </section>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+const AL_SUPABASE_URL = "https://nkjdunpwirpmcnboqgei.supabase.co/rest/v1/";
+const AL_SUPABASE_KEY = "sb_publishable_gHEFasX69q78OuUBaOfTlA_gEud-gxN";
+
+const alDatabase = supabase.createClient(
+  AL_SUPABASE_URL,
+  AL_SUPABASE_KEY
+);
+
+document.getElementById("enquiryForm").addEventListener("submit", async function(event) {
   event.preventDefault();
-  document.getElementById("formMessage").textContent =
-    "Thank you! The enquiry form is ready for database connection.";
-  this.reset();
+
+  const form = this;
+  const message = document.getElementById("formMessage");
+  const button = form.querySelector('button[type="submit"]');
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  const enquiry = {
+    customer_name: form.elements["name"].value.trim(),
+    email: form.elements["email"].value.trim(),
+    country: form.elements["country"].value.trim(),
+    division: form.elements["division"].value,
+    requirements: form.elements["requirements"].value.trim()
+  };
+
+  try {
+    const { error } = await alDatabase
+      .from("customer_enquiries")
+      .insert([enquiry]);
+
+    if (error) throw error;
+
+    message.textContent = "Thank you! Your enquiry was submitted successfully.";
+    form.reset();
+
+  } catch (error) {
+    message.textContent = "Submission failed. Please try again.";
+    console.error("AL enquiry error:", error);
+  }
+
+  button.disabled = false;
+  button.textContent = "Submit Enquiry";
 });
 </script>
+  
+
   
 </body>
 </html>
