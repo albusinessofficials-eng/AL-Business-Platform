@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,24 +6,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AL | Customer Portal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px;font-family:Arial;background:#080f1d;color:#f4f7fb;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.container{width:100%;max-width:460px;background:#111f32;border:1px solid #263b50;border-radius:14px;padding:28px}
+body{
+  margin:0;padding:20px;font-family:Arial;
+  background:#080f1d;color:#f4f7fb;
+  min-height:100vh;display:flex;
+  align-items:center;justify-content:center
+}
+.container{
+  width:100%;max-width:520px;
+  background:#111f32;border:1px solid #263b50;
+  border-radius:14px;padding:25px
+}
 .logo{text-align:center;font-size:40px;font-weight:bold;color:#42d6c5}
 .subtitle{text-align:center;color:#aebed0;margin:10px 0 25px}
 h2{text-align:center}
-input{width:100%;padding:14px;margin:9px 0;border:1px solid #40536b;border-radius:6px;background:#080f1d;color:white;font-size:15px}
-button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:6px;background:#42d6c5;color:#07131e;font-weight:bold;font-size:15px}
+h3{margin-top:25px}
+input,select,textarea{
+  width:100%;padding:14px;margin:9px 0;
+  border:1px solid #40536b;border-radius:6px;
+  background:#080f1d;color:white;font-size:15px
+}
+textarea{height:120px;resize:vertical}
+button{
+  width:100%;padding:14px;margin-top:12px;
+  border:0;border-radius:6px;
+  background:#42d6c5;color:#07131e;
+  font-weight:bold;font-size:15px;cursor:pointer
+}
 .secondary{background:#263b50;color:white}
 .small{text-align:center;color:#aebed0;margin-top:20px}
 a{color:#42d6c5;cursor:pointer}
-.message{text-align:center;color:#42d6c5;margin-top:16px;overflow-wrap:anywhere}
+.message{
+  text-align:center;color:#42d6c5;
+  margin-top:16px;overflow-wrap:anywhere
+}
 .hidden{display:none}
+.request-card{
+  border:1px solid #40536b;border-radius:8px;
+  padding:14px;margin:12px 0
+}
+.request-card p{color:#aebed0;overflow-wrap:anywhere}
+hr{margin:30px 0;border-color:#263b50}
 </style>
 </head>
+
 <body>
 <div class="container">
+
   <div class="logo">AL.</div>
   <p class="subtitle">Intelligent Solutions. Global Opportunities.</p>
 
@@ -32,7 +65,9 @@ a{color:#42d6c5;cursor:pointer}
     <form id="signupForm">
       <input id="fullName" type="text" placeholder="Full name" required>
       <input id="email" type="email" placeholder="Email address" required>
-      <input id="password" type="password" placeholder="Password (minimum 8 characters)" minlength="8" required>
+      <input id="password" type="password"
+        placeholder="Password (minimum 8 characters)"
+        minlength="8" required>
       <button type="submit">Create Account</button>
     </form>
 
@@ -50,11 +85,45 @@ a{color:#42d6c5;cursor:pointer}
   <div id="dashboard" class="hidden">
     <h2>Welcome to AL</h2>
     <p class="subtitle" id="welcomeText"></p>
+
     <h3>My Profile</h3>
     <input id="profileName" type="text" placeholder="Full name">
     <input id="profileEmail" type="email" disabled>
     <button type="button" id="saveProfile">Save Profile</button>
-    <button type="button" id="signOut" class="secondary">Sign Out</button>
+
+    <hr>
+
+    <h3>Request a Service</h3>
+
+    <form id="serviceRequestForm">
+      <input id="serviceTitle" type="text"
+        placeholder="Service title" required>
+
+      <select id="serviceDivision" required>
+        <option value="">Select Division</option>
+        <option>Digital & Creative</option>
+        <option>Technology & Software</option>
+        <option>AI & Automation</option>
+        <option>International B2B & Trade</option>
+        <option>Corporate & Business</option>
+        <option>Industrial & Technical</option>
+      </select>
+
+      <textarea id="serviceDescription"
+        placeholder="Describe the work you need"
+        required></textarea>
+
+      <button type="submit">Submit Service Request</button>
+    </form>
+
+    <hr>
+
+    <h3>My Service Requests</h3>
+    <div id="myServiceRequests">Loading requests...</div>
+
+    <button type="button" id="signOut" class="secondary">
+      Sign Out
+    </button>
   </div>
 
   <p class="message" id="message"></p>
@@ -78,7 +147,8 @@ function showLogin() {
   signupForm.classList.add("hidden");
   loginForm.classList.remove("hidden");
   document.getElementById("heading").textContent = "Customer Login";
-  switchText.innerHTML = 'New to AL? <a href="#" id="showSignup">Create account</a>';
+  switchText.innerHTML =
+    'New to AL? <a href="#" id="showSignup">Create account</a>';
   message.textContent = "";
 }
 
@@ -86,7 +156,8 @@ function showSignup() {
   loginForm.classList.add("hidden");
   signupForm.classList.remove("hidden");
   document.getElementById("heading").textContent = "Customer Registration";
-  switchText.innerHTML = 'Already registered? <a href="#" id="showLogin">Login here</a>';
+  switchText.innerHTML =
+    'Already registered? <a href="#" id="showLogin">Login here</a>';
   message.textContent = "";
 }
 
@@ -96,10 +167,63 @@ switchText.addEventListener("click", function(event) {
   if (event.target.id === "showSignup") showSignup();
 });
 
+async function loadMyServiceRequests() {
+  const container = document.getElementById("myServiceRequests");
+
+  const { data: userData, error: userError } =
+    await alDatabase.auth.getUser();
+
+  if (userError || !userData.user) {
+    container.textContent = "Please log in again.";
+    return;
+  }
+
+  const { data, error } = await alDatabase
+    .from("service_requests")
+    .select("id, division, service_title, description, status, created_at")
+    .eq("customer_id", userData.user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Could not load requests: " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "No service requests yet.";
+    return;
+  }
+
+  data.forEach(function(item) {
+    const card = document.createElement("div");
+    card.className = "request-card";
+
+    const title = document.createElement("strong");
+    title.textContent = item.service_title;
+
+    const details = document.createElement("p");
+    details.textContent = item.division + " — Status: " + item.status;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    const date = document.createElement("small");
+    date.textContent = new Date(item.created_at).toLocaleString();
+
+    card.append(title, details, description, date);
+    container.appendChild(card);
+  });
+}
+
 async function showDashboard(user) {
   document.getElementById("authSection").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("welcomeText").textContent = "Signed in as " + user.email;
+
+  document.getElementById("welcomeText").textContent =
+    "Signed in as " + user.email;
+
   document.getElementById("profileEmail").value = user.email;
 
   const { data, error } = await alDatabase
@@ -110,12 +234,12 @@ async function showDashboard(user) {
 
   if (error) {
     message.textContent = "Profile loading error: " + error.message;
-    return;
+  } else if (data) {
+    document.getElementById("profileName").value =
+      data.full_name || "";
   }
 
-  if (data) {
-    document.getElementById("profileName").value = data.full_name || "";
-  }
+  await loadMyServiceRequests();
 }
 
 signupForm.addEventListener("submit", async function(event) {
@@ -129,7 +253,8 @@ signupForm.addEventListener("submit", async function(event) {
       data: {
         full_name: document.getElementById("fullName").value.trim()
       },
-      emailRedirectTo: "https://albusinessofficials-eng.github.io/AL-Business-Platform/customer-portal.html"
+      emailRedirectTo:
+        "https://albusinessofficials-eng.github.io/AL-Business-Platform/customer-portal.html"
     }
   });
 
@@ -142,7 +267,8 @@ signupForm.addEventListener("submit", async function(event) {
     message.textContent = "Account created successfully!";
     await showDashboard(data.user);
   } else {
-    message.textContent = "Account created. Check your email to confirm your account, then log in.";
+    message.textContent =
+      "Account created. Check your email to confirm, then log in.";
     showLogin();
   }
 });
@@ -166,7 +292,8 @@ loginForm.addEventListener("submit", async function(event) {
 });
 
 document.getElementById("saveProfile").addEventListener("click", async function() {
-  const { data: userData, error: userError } = await alDatabase.auth.getUser();
+  const { data: userData, error: userError } =
+    await alDatabase.auth.getUser();
 
   if (userError || !userData.user) {
     message.textContent = "Please log in again.";
@@ -190,6 +317,41 @@ document.getElementById("saveProfile").addEventListener("click", async function(
     : "Profile saved successfully!";
 });
 
+document.getElementById("serviceRequestForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  message.textContent = "Submitting service request...";
+
+  const { data: userData, error: userError } =
+    await alDatabase.auth.getUser();
+
+  if (userError || !userData.user) {
+    message.textContent = "Please log in again.";
+    return;
+  }
+
+  const request = {
+    customer_id: userData.user.id,
+    division: document.getElementById("serviceDivision").value,
+    service_title: document.getElementById("serviceTitle").value.trim(),
+    description: document.getElementById("serviceDescription").value.trim()
+  };
+
+  const { error } = await alDatabase
+    .from("service_requests")
+    .insert(request);
+
+  if (error) {
+    message.textContent = "Request error: " + error.message;
+    return;
+  }
+
+  message.textContent = "Service request submitted successfully!";
+  document.getElementById("serviceRequestForm").reset();
+
+  await loadMyServiceRequests();
+});
+
 document.getElementById("signOut").addEventListener("click", async function() {
   const { error } = await alDatabase.auth.signOut();
 
@@ -206,9 +368,11 @@ alDatabase.auth.getSession().then(({data, error}) => {
     message.textContent = error.message;
     return;
   }
-  if (data.session) showDashboard(data.session.user);
+
+  if (data.session) {
+    showDashboard(data.session.user);
+  }
 });
 </script>
 </body>
 </html>
-
