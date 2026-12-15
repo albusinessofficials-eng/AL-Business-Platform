@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,43 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AL | Customer Portal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:#080f1d;color:#f4f7fb;
-  min-height:100vh;display:flex;
-  justify-content:center;align-items:center;
-  padding:20px;
-}
-.container{
-  width:100%;max-width:440px;
-  background:#111f32;border:1px solid #263b50;
-  border-radius:14px;padding:32px;
-}
-.logo{font-size:38px;font-weight:800;color:#42d6c5;text-align:center}
-.subtitle{text-align:center;color:#aebed0;margin:8px 0 28px}
-h2{text-align:center;margin-bottom:22px}
-input{
-  width:100%;padding:15px;margin-bottom:14px;
-  border:1px solid #40536b;border-radius:6px;
-  background:#080f1d;color:white;font-size:15px;
-}
-button{
-  width:100%;padding:15px;border:0;border-radius:6px;
-  background:#42d6c5;color:#07131e;
-  font-weight:bold;font-size:15px;cursor:pointer;
-  margin-top:8px;
-}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial;background:#080f1d;color:#f4f7fb;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{width:100%;max-width:460px;background:#111f32;border:1px solid #263b50;border-radius:14px;padding:28px}
+.logo{text-align:center;font-size:40px;font-weight:bold;color:#42d6c5}
+.subtitle{text-align:center;color:#aebed0;margin:10px 0 25px}
+h2{text-align:center}
+input{width:100%;padding:14px;margin:9px 0;border:1px solid #40536b;border-radius:6px;background:#080f1d;color:white;font-size:15px}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:6px;background:#42d6c5;color:#07131e;font-weight:bold;font-size:15px}
 .secondary{background:#263b50;color:white}
-.message{text-align:center;color:#42d6c5;margin-top:18px;overflow-wrap:anywhere}
-.small{text-align:center;color:#aebed0;font-size:13px;margin-top:20px}
-.small a{color:#42d6c5;cursor:pointer}
+.small{text-align:center;color:#aebed0;margin-top:20px}
+a{color:#42d6c5;cursor:pointer}
+.message{text-align:center;color:#42d6c5;margin-top:16px;overflow-wrap:anywhere}
 .hidden{display:none}
 </style>
 </head>
-
 <body>
 <div class="container">
   <div class="logo">AL.</div>
@@ -65,22 +43,18 @@ button{
     </form>
 
     <p class="small" id="switchText">
-  Already registered? <a id="showLogin">Login here</a>
-    </p>
-      Already registered? <a id="showLogin">Login here</a>
+      Already registered? <a href="#" id="showLogin">Login here</a>
     </p>
   </div>
 
   <div id="dashboard" class="hidden">
     <h2>Welcome to AL</h2>
     <p class="subtitle" id="welcomeText"></p>
-    <div style="margin-top:25px;text-align:left">
-  <h3>My Profile</h3>
-  <input id="profileName" type="text" placeholder="Full Name">
-  <input id="profileEmail" type="email" placeholder="Email Address" disabled>
-  <button type="button" onclick="saveProfile()">Save Profile</button>
-    </div>
-    <button onclick="signOut()" class="secondary">Sign Out</button>
+    <h3>My Profile</h3>
+    <input id="profileName" type="text" placeholder="Full name">
+    <input id="profileEmail" type="email" disabled>
+    <button type="button" id="saveProfile">Save Profile</button>
+    <button type="button" id="signOut" class="secondary">Sign Out</button>
   </div>
 
   <p class="message" id="message"></p>
@@ -97,31 +71,56 @@ const alDatabase = supabase.createClient(
 
 const signupForm = document.getElementById("signupForm");
 const loginForm = document.getElementById("loginForm");
+const switchText = document.getElementById("switchText");
 const message = document.getElementById("message");
 
-const switchText = document.getElementById("switchText");
+function showLogin() {
+  signupForm.classList.add("hidden");
+  loginForm.classList.remove("hidden");
+  document.getElementById("heading").textContent = "Customer Login";
+  switchText.innerHTML = 'New to AL? <a href="#" id="showSignup">Create account</a>';
+  message.textContent = "";
+}
+
+function showSignup() {
+  loginForm.classList.add("hidden");
+  signupForm.classList.remove("hidden");
+  document.getElementById("heading").textContent = "Customer Registration";
+  switchText.innerHTML = 'Already registered? <a href="#" id="showLogin">Login here</a>';
+  message.textContent = "";
+}
 
 switchText.addEventListener("click", function(event) {
-  if (event.target.id === "showLogin") {
-    signupForm.classList.add("hidden");
-    loginForm.classList.remove("hidden");
-    document.getElementById("heading").textContent = "Customer Login";
-    switchText.innerHTML = 'New to AL? <a id="showSignup">Create account</a>';
-    message.textContent = "";
+  event.preventDefault();
+  if (event.target.id === "showLogin") showLogin();
+  if (event.target.id === "showSignup") showSignup();
+});
+
+async function showDashboard(user) {
+  document.getElementById("authSection").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("welcomeText").textContent = "Signed in as " + user.email;
+  document.getElementById("profileEmail").value = user.email;
+
+  const { data, error } = await alDatabase
+    .from("customer_profiles")
+    .select("full_name")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    message.textContent = "Profile loading error: " + error.message;
+    return;
   }
 
-  if (event.target.id === "showSignup") {
-    loginForm.classList.add("hidden");
-    signupForm.classList.remove("hidden");
-    document.getElementById("heading").textContent = "Customer Registration";
-    switchText.innerHTML = 'Already registered? <a id="showLogin">Login here</a>';
-    message.textContent = "";
+  if (data) {
+    document.getElementById("profileName").value = data.full_name || "";
   }
-});
+}
 
 signupForm.addEventListener("submit", async function(event) {
   event.preventDefault();
-  message.textContent = "Creating your account...";
+  message.textContent = "Creating account...";
 
   const { data, error } = await alDatabase.auth.signUp({
     email: document.getElementById("email").value.trim(),
@@ -129,23 +128,27 @@ signupForm.addEventListener("submit", async function(event) {
     options: {
       data: {
         full_name: document.getElementById("fullName").value.trim()
-      }
+      },
+      emailRedirectTo: "https://albusinessofficials-eng.github.io/AL-Business-Platform/customer-portal.html"
     }
   });
 
   if (error) {
-    message.textContent = error.message;
+    message.textContent = "Registration error: " + error.message;
     return;
   }
 
-  message.textContent = data.session
-    ? "Account created successfully!"
-    : "Account created. Please check your email to confirm your registration.";
+  if (data.session) {
+    message.textContent = "Account created successfully!";
+    await showDashboard(data.user);
+  } else {
+    message.textContent = "Account created. Check your email to confirm your account, then log in.";
+    showLogin();
+  }
 });
 
 loginForm.addEventListener("submit", async function(event) {
   event.preventDefault();
-
   message.textContent = "Signing in...";
 
   const { data, error } = await alDatabase.auth.signInWithPassword({
@@ -158,63 +161,54 @@ loginForm.addEventListener("submit", async function(event) {
     return;
   }
 
-  message.textContent = "Login successful!";
+  message.textContent = "";
   await showDashboard(data.user);
 });
 
-async function showDashboard(user) {
-  
+document.getElementById("saveProfile").addEventListener("click", async function() {
+  const { data: userData, error: userError } = await alDatabase.auth.getUser();
 
-  document.getElementById("profileEmail").value = user.email;
-
-  const { data, error } = await alDatabase
-    .from("customer_profiles")
-    .select("full_name")
-    .eq("id", user.id)
-    .single();
-
-  if (!error && data) {
-    document.getElementById("profileName").value = data.full_name;
-  }
-async function saveProfile() {
-  const userResult = await alDatabase.auth.getUser();
-  const user = userResult.data.user;
-
-  if (!user) {
-    alert("Please login again.");
+  if (userError || !userData.user) {
+    message.textContent = "Please log in again.";
     return;
   }
 
   const fullName = document.getElementById("profileName").value.trim();
 
   if (!fullName) {
-    alert("Please enter your full name.");
+    message.textContent = "Please enter your full name.";
     return;
   }
 
   const { error } = await alDatabase
     .from("customer_profiles")
     .update({ full_name: fullName })
-    .eq("id", user.id);
+    .eq("id", userData.user.id);
+
+  message.textContent = error
+    ? "Profile error: " + error.message
+    : "Profile saved successfully!";
+});
+
+document.getElementById("signOut").addEventListener("click", async function() {
+  const { error } = await alDatabase.auth.signOut();
 
   if (error) {
-    alert("Error: " + error.message);
-  } else {
-    alert("Profile saved successfully!");
+    message.textContent = "Sign out error: " + error.message;
+    return;
   }
-}
-async function signOut() {
-  const { error } = await alDatabase.auth.signOut();
+
+  location.reload();
+});
+
+alDatabase.auth.getSession().then(({data, error}) => {
   if (error) {
     message.textContent = error.message;
     return;
   }
-  location.reload();
-}
-
-alDatabase.auth.getSession().then(({data}) => {
   if (data.session) showDashboard(data.session.user);
 });
 </script>
 </body>
 </html>
+
