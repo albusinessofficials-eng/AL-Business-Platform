@@ -4,389 +4,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AL delivers intelligent digital, technology, AI, international trade, corporate and industrial solutions worldwide.">
+<meta name="description" content="AL — Intelligent Solutions. Global Opportunities.">
 <title>AL | Intelligent Solutions. Global Opportunities.</title>
 
 <style>
-:root {
-  --bg: #080d18;
-  --panel: #101a2b;
-  --panel2: #142238;
-  --teal: #56d6c2;
-  --white: #f5f8fc;
-  --muted: #a6b4c8;
-  --line: #26374c;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 body {
   font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--white);
+  background: #080f1d;
+  color: #f4f7fb;
   line-height: 1.6;
 }
-a { color: inherit; text-decoration: none; }
-.container { width: min(1160px, 90%); margin: auto; }
-
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(8,13,24,.94);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(14px);
-}
-.nav {
-  min-height: 76px;
+  padding: 20px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  border-bottom: 1px solid #243247;
+  position: sticky;
+  top: 0;
+  background: #080f1df2;
+  z-index: 10;
 }
-.logo { font-size: 32px; font-weight: 800; color: var(--teal); letter-spacing: 2px; }
-nav { display: flex; align-items: center; gap: 28px; }
-nav a { color: var(--muted); font-size: 14px; }
-nav a:hover { color: var(--teal); }
-.nav-cta {
-  background: var(--teal);
-  color: #08121d;
-  padding: 11px 19px;
-  border-radius: 6px;
-  font-weight: bold;
+.logo {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #42d6c5;
 }
-.menu-btn {
-  display: none;
-  background: none;
-  color: white;
-  border: 1px solid var(--line);
-  padding: 8px 12px;
-  border-radius: 5px;
-  font-size: 20px;
+nav a {
+  color: #dce5f1;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 14px;
 }
-
+nav a:hover {
+  color: #42d6c5;
+}
 .hero {
-  min-height: 650px;
+  min-height: 570px;
+  padding: 110px 8%;
   display: flex;
   align-items: center;
   background:
-    radial-gradient(ellipse at 80% 20%, #174d54 0%, transparent 42%),
-    radial-gradient(ellipse at 15% 85%, #14294a 0%, transparent 45%);
+    radial-gradient(circle at 80% 30%, #124c5870, transparent 35%),
+    linear-gradient(120deg, #0b1729, #101d30);
 }
-.hero-content { max-width: 800px; padding: 100px 0; }
-.eyebrow {
-  color: var(--teal);
-  font-size: 12px;
+.hero-content {
+  max-width: 800px;
+}
+.tag {
+  color: #42d6c5;
   letter-spacing: 3px;
+  font-size: 12px;
   font-weight: bold;
-  text-transform: uppercase;
 }
-.hero h1 {
-  font-size: clamp(43px, 8vw, 76px);
+h1 {
+  font-size: clamp(42px, 7vw, 76px);
   line-height: 1.08;
-  margin: 24px 0;
-  letter-spacing: -2px;
+  margin: 22px 0;
 }
-.hero h1 span { color: var(--teal); }
-.hero p { color: var(--muted); font-size: 18px; max-width: 640px; }
-.actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
-.btn {
+h1 span {
+  color: #42d6c5;
+}
+.hero p {
+  color: #b6c4d6;
+  max-width: 620px;
+  font-size: 18px;
+}
+.button {
   display: inline-block;
-  padding: 14px 23px;
+  margin-top: 30px;
+  padding: 14px 25px;
   border-radius: 5px;
+  background: #42d6c5;
+  color: #07131e;
+  text-decoration: none;
   font-weight: bold;
-  border: 1px solid var(--teal);
 }
-.btn-primary { background: var(--teal); color: #08121d; }
-.btn-outline { color: var(--teal); }
-.btn:hover { opacity: .85; }
-
-.stats {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 30px 0;
+section {
+  padding: 85px 8%;
 }
-.stats-grid {
+.section-heading {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+.section-intro {
+  color: #aebed0;
+  max-width: 650px;
+  margin-bottom: 40px;
+}
+.divisions {
+  background: #0b1423;
+}
+.grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  text-align: center;
-}
-.stat strong { display: block; color: var(--teal); font-size: 22px; }
-.stat span { color: var(--muted); font-size: 13px; }
-
-section { padding: 90px 0; }
-.section-heading { max-width: 700px; margin-bottom: 38px; }
-.section-heading h2 { font-size: clamp(30px, 5vw, 44px); margin: 12px 0; }
-.section-heading p { color: var(--muted); }
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px;
 }
 .service {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  background: #111f32;
+  border: 1px solid #263b50;
   padding: 28px;
-  transition: .25s;
+  border-radius: 10px;
+  transition: 0.25s;
 }
 .service:hover {
   transform: translateY(-5px);
-  border-color: var(--teal);
+  border-color: #42d6c5;
 }
-.service-number { color: var(--teal); font-size: 13px; font-weight: bold; }
-.service h3 { margin: 14px 0 10px; font-size: 21px; }
-.service p { color: var(--muted); font-size: 14px; }
-.service a { display: inline-block; color: var(--teal); margin-top: 20px; font-size: 13px; }
-
-.about { background: #0d1625; }
-.about-grid {
+.number {
+  color: #42d6c5;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+.service h3 {
+  margin: 15px 0 10px;
+  font-size: 21px;
+}
+.service p {
+  color: #aebed0;
+  font-size: 14px;
+}
+.about {
+  background: #0e1a2b;
+}
+.about-content {
+  max-width: 850px;
+}
+.about-content p {
+  color: #b6c4d6;
+  margin-top: 18px;
+}
+.workflow {
+  background: #0b1423;
+}
+.steps {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 55px;
-  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
 }
-.about h2 { font-size: clamp(30px, 5vw, 44px); margin: 14px 0; }
-.about p { color: var(--muted); margin-bottom: 18px; }
-.feature-list { display: grid; gap: 14px; }
-.feature {
-  padding: 17px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-}
-.feature strong { color: var(--teal); }
-.feature p { margin: 5px 0 0; font-size: 13px; }
-
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-}
-.process {
-  background: var(--panel);
-  border: 1px solid var(--line);
+.step {
+  padding: 22px;
+  background: #111f32;
   border-radius: 8px;
-  padding: 20px;
+  border-left: 3px solid #42d6c5;
 }
-.process b { color: var(--teal); font-size: 13px; }
-.process h3 { font-size: 16px; margin: 9px 0; }
-.process p { color: var(--muted); font-size: 13px; }
-
-.contact {
-  text-align: center;
-  background: radial-gradient(ellipse at center, #16434a, #080d18 70%);
+.step h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
 }
-.contact p { color: var(--muted); margin: 12px auto 25px; max-width: 580px; }
-footer {
-  border-top: 1px solid var(--line);
-  padding: 28px 0;
-  color: var(--muted);
+.step p {
+  color: #aebed0;
   font-size: 13px;
 }
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+.contact {
+  text-align: center;
+  background: linear-gradient(120deg, #10263a, #0b1423);
 }
-
-@media(max-width: 800px) {
-  .menu-btn { display: block; }
-  nav {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    width: 100%;
-    padding: 24px 5%;
-    background: #0c1524;
-    border-bottom: 1px solid var(--line);
+.contact p {
+  color: #b6c4d6;
+  margin-top: 15px;
+}
+footer {
+  padding: 28px 8%;
+  text-align: center;
+  border-top: 1px solid #243247;
+  color: #8193a9;
+  font-size: 13px;
+}
+@media(max-width:700px) {
+  header {
     flex-direction: column;
-    align-items: flex-start;
+    gap: 12px;
   }
-  nav.open { display: flex; }
-  .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .about-grid { grid-template-columns: 1fr; }
-  .process-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media(max-width: 520px) {
-  .services-grid, .stats-grid, .process-grid { grid-template-columns: 1fr; }
-  .hero { min-height: 560px; }
-  section { padding: 65px 0; }
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+  .hero {
+    padding: 85px 7%;
+  }
+  section {
+    padding: 65px 7%;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="container nav">
-    <a class="logo" href="#">AL.</a>
-    <button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Open menu">☰</button>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#services">Divisions</a>
-      <a href="#about">About AL</a>
-      <a href="#process">How We Work</a>
-      <a class="nav-cta" href="#contact">Contact AL</a>
-    </nav>
-  </div>
+  <div class="logo">AL.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#divisions">Divisions</a>
+    <a href="#about">About</a>
+    <a href="#workflow">How It Works</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main>
+
 <section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-      <div class="eyebrow">An AI-powered international service platform</div>
-      <h1>Intelligent Solutions.<br><span>Global Opportunities.</span></h1>
-      <p>
-        AL brings digital, technology, artificial intelligence,
-        international business, corporate and industrial solutions
-        together through one integrated platform.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#services">Explore Our Divisions</a>
-        <a class="btn btn-outline" href="#about">Discover AL</a>
-      </div>
-    </div>
+  <div class="hero-content">
+    <div class="tag">A NEW GENERATION OF BUSINESS</div>
+    <h1>Intelligent Solutions.<br><span>Global Opportunities.</span></h1>
+    <p>
+      AL is an AI-powered international service platform
+      connecting businesses and individuals with intelligent
+      digital, technological, commercial and industrial solutions.
+    </p>
+    <a class="button" href="#divisions">Explore Our Services</a>
   </div>
 </section>
 
-<div class="stats">
-  <div class="container stats-grid">
-    <div class="stat"><strong>06</strong><span>Business Divisions</span></div>
-    <div class="stat"><strong>01</strong><span>Integrated Platform</span></div>
-    <div class="stat"><strong>AI</strong><span>Powered Operations</span></div>
-  </div>
-</div>
+<section class="divisions" id="divisions">
+  <h2 class="section-heading">Our Six Divisions</h2>
+  <p class="section-intro">
+    One integrated platform. Six specialist service divisions.
+    Connected through intelligent workflows.
+  </p>
 
-<section id="services">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">What AL does</div>
-      <h2>Six divisions. One connected platform.</h2>
-      <p>Explore our service areas, designed to connect expertise, technology and business opportunities.</p>
-    </div>
+  <div class="grid">
+    <article class="service">
+      <div class="number">DIVISION 01</div>
+      <h3>Digital & Creative</h3>
+      <p>Branding, graphic design, video editing, marketing content, presentations and website design.</p>
+    </article>
 
-    <div class="services-grid">
-      <article class="service">
-        <div class="service-number">DIVISION 01</div>
-        <h3>Digital & Creative</h3>
-        <p>Brand identity, graphic design, video editing, marketing content, presentations and website design.</p>
-        <a href="#contact">Explore services →</a>
-      </article>
+    <article class="service">
+      <div class="number">DIVISION 02</div>
+      <h3>Technology & Software</h3>
+      <p>Website development, software, mobile applications, ERP systems, databases and technical support.</p>
+    </article>
 
-      <article class="service">
-        <div class="service-number">DIVISION 02</div>
-        <h3>Technology & Software</h3>
-        <p>Website development, software solutions, mobile applications, ERP systems and databases.</p>
-        <a href="#contact">Explore services →</a>
-      </article>
+    <article class="service">
+      <div class="number">DIVISION 03</div>
+      <h3>AI & Automation</h3>
+      <p>AI agents, workflow automation, chatbots, AI integration and intelligent business systems.</p>
+    </article>
 
-      <article class="service">
-        <div class="service-number">DIVISION 03</div>
-        <h3>AI & Automation</h3>
-        <p>AI integration, intelligent agents, workflow automation, chatbots and AI consulting.</p>
-        <a href="#contact">Explore services →</a>
-      </article>
+    <article class="service">
+      <div class="number">DIVISION 04</div>
+      <h3>International B2B & Trade</h3>
+      <p>Supplier sourcing, buyer identification, deal origination, procurement coordination and trade facilitation.</p>
+    </article>
 
-      <article class="service">
-        <div class="service-number">DIVISION 04</div>
-        <h3>International B2B & Trade</h3>
-        <p>Supplier sourcing, buyer identification, deal origination, procurement coordination and trade facilitation.</p>
-        <a href="#contact">Explore services →</a>
-      </article>
+    <article class="service">
+      <div class="number">DIVISION 05</div>
+      <h3>Corporate & Business</h3>
+      <p>Market research, business plans, business intelligence, corporate documentation and management reports.</p>
+    </article>
 
-      <article class="service">
-        <div class="service-number">DIVISION 05</div>
-        <h3>Corporate & Business</h3>
-        <p>Market research, business plans, business intelligence, corporate documentation and reporting.</p>
-        <a href="#contact">Explore services →</a>
-      </article>
-
-      <article class="service">
-        <div class="service-number">DIVISION 06</div>
-        <h3>Industrial & Technical</h3>
-        <p>CAD drawings, technical documentation, engineering calculations and industrial data analysis.</p>
-        <a href="#contact">Explore services →</a>
-      </article>
-    </div>
+    <article class="service">
+      <div class="number">DIVISION 06</div>
+      <h3>Industrial & Technical</h3>
+      <p>CAD, technical drawings, engineering calculations, production documentation and industrial data analysis.</p>
+    </article>
   </div>
 </section>
 
 <section class="about" id="about">
-  <div class="container about-grid">
-    <div>
-      <div class="eyebrow">About our platform</div>
-      <h2>One intelligent system. Multiple service capabilities.</h2>
-      <p>
-        AL is designed as an integrated AI-powered service company.
-        A central AI management system coordinates customer requests,
-        division workflows, project execution and quality checks.
-      </p>
-      <p>
-        Our operating vision is to automate routine business processes
-        while keeping important legal, financial and contractual
-        decisions under authorized human control.
-      </p>
-      <a class="btn btn-outline" href="#process">Explore Our Workflow</a>
-    </div>
-
-    <div class="feature-list">
-      <div class="feature"><strong>Central AI Manager</strong><p>Coordinates requests and routes work to the appropriate division.</p></div>
-      <div class="feature"><strong>Specialist AI Workflows</strong><p>Supports research, preparation, execution and project management.</p></div>
-      <div class="feature"><strong>Quality Control</strong><p>Independent review processes help check deliverables before release.</p></div>
-      <div class="feature"><strong>Connected Business Systems</strong><p>Designed to connect customer management, projects and finance.</p></div>
-    </div>
+  <div class="about-content">
+    <div class="tag">ABOUT AL</div>
+    <h2 class="section-heading">One Intelligent Business Ecosystem</h2>
+    <p>
+      AL is designed as an integrated AI-powered company.
+      Its central AI management system coordinates specialised
+      digital agents across all six divisions.
+    </p>
+    <p>
+      From receiving customer requests to research, proposals,
+      project execution, quality checks and delivery, the platform
+      is designed to automate business workflows.
+    </p>
+    <p>
+      Human authorisation remains necessary wherever legal,
+      financial or regulatory approval is required.
+    </p>
   </div>
 </section>
 
-<section id="process">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">Our operating model</div>
-      <h2>From customer request to delivery.</h2>
-      <p>A connected workflow designed to manage service requests from beginning to completion.</p>
+<section class="workflow" id="workflow">
+  <h2 class="section-heading">How AL Works</h2>
+  <p class="section-intro">
+    A connected customer-to-delivery workflow.
+  </p>
+
+  <div class="steps">
+    <div class="step">
+      <h3>01. Request</h3>
+      <p>Customer submits a service request.</p>
     </div>
-    <div class="process-grid">
-      <div class="process"><b>01 / RECEIVE</b><h3>Customer Request</h3><p>Receive and understand the customer's requirements.</p></div>
-      <div class="process"><b>02 / ANALYSE</b><h3>AI Assessment</h3><p>Analyse the request and identify the appropriate division.</p></div>
-      <div class="process"><b>03 / PREPARE</b><h3>Proposal & Agreement</h3><p>Prepare scope, pricing and documents for authorized approval.</p></div>
-      <div class="process"><b>04 / EXECUTE</b><h3>Service Delivery</h3><p>Coordinate the approved work through specialist workflows.</p></div>
-      <div class="process"><b>05 / REVIEW</b><h3>Quality Control</h3><p>Check completed work against agreed requirements.</p></div>
-      <div class="process"><b>06 / DELIVER</b><h3>Customer Delivery</h3><p>Provide the approved deliverable to the customer.</p></div>
-      <div class="process"><b>07 / MANAGE</b><h3>Financial Records</h3><p>Track invoices, payments and transaction records.</p></div>
-      <div class="process"><b>08 / CONNECT</b><h3>Customer Follow-up</h3><p>Manage permitted communications and future service requests.</p></div>
+    <div class="step">
+      <h3>02. Analysis</h3>
+      <p>AI analyses and routes the request.</p>
+    </div>
+    <div class="step">
+      <h3>03. Proposal</h3>
+      <p>AI prepares a proposal and quotation.</p>
+    </div>
+    <div class="step">
+      <h3>04. Approval</h3>
+      <p>Customer accepts the approved terms.</p>
+    </div>
+    <div class="step">
+      <h3>05. Execution</h3>
+      <p>Specialised AI workflows perform the service.</p>
+    </div>
+    <div class="step">
+      <h3>06. Quality Control</h3>
+      <p>Independent checks review the output.</p>
+    </div>
+    <div class="step">
+      <h3>07. Delivery</h3>
+      <p>Completed work is delivered to the customer.</p>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <div class="container">
-    <div class="eyebrow">Global opportunities start here</div>
-    <h2>Let's build something intelligent.</h2>
-    <p>Contact AL to discuss a project, explore our services or enquire about a business opportunity.</p>
-    <a class="btn btn-primary" href="mailto:contact@albusiness.com">Email AL</a>
-    <p style="font-size:12px;margin-top:15px;">Replace this placeholder email with your official AL business email before launch.</p>
-  </div>
+  <div class="tag">CONNECT WITH AL</div>
+  <h2 class="section-heading">Let's Create Global Opportunities.</h2>
+  <p>Contact details and customer enquiry portal will be added in the next development stage.</p>
+  <a class="button" href="#home">Back to Top</a>
 </section>
+
 </main>
 
 <footer>
-  <div class="container footer-inner">
-    <div><strong style="color:var(--teal)">AL.</strong> Intelligent Solutions. Global Opportunities.</div>
-    <div>© <span id="year"></span> AL. All rights reserved.</div>
-  </div>
+  <p>© 2026 AL. All rights reserved.</p>
+  <p>Intelligent Solutions. Global Opportunities.</p>
 </footer>
 
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-document.querySelectorAll("nav a").forEach(link => {
-  link.addEventListener("click", () => document.querySelector("nav").classList.remove("open"));
-});
-</script>
 </body>
 </html>
-
-
