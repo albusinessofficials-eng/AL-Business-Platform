@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,265 +6,455 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AL | Central AI Manager</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:20px;font-family:Arial;background:#080f1d;color:#f4f7fb}
-.container{max-width:1000px;margin:auto}
-.logo{font-size:38px;font-weight:bold;color:#42d6c5}
-.subtitle{color:#aebed0}
-.panel{background:#111f32;border:1px solid #263b50;border-radius:12px;padding:18px;margin:18px 0}
-input,textarea,select,button{width:100%;padding:13px;margin:8px 0;border-radius:6px;font-size:15px}
-input,textarea,select{background:#080f1d;color:white;border:1px solid #40536b}
-textarea{height:110px}
-button{background:#42d6c5;color:#07131e;border:0;font-weight:bold}
-.secondary{background:#263b50;color:white}
-.card{border:1px solid #40536b;border-radius:8px;padding:14px;margin:12px 0}
-.hidden{display:none}
-.message{color:#42d6c5;overflow-wrap:anywhere}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:#172b40;padding:16px;border-radius:8px}
-.stat strong{display:block;font-size:25px;color:#42d6c5}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #080f1d;
+  color: #f4f7fb;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  color: #42d6c5;
+}
+
+.subtitle { color: #aebed0; }
+
+.panel {
+  background: #111f32;
+  border: 1px solid #263b50;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+input, textarea, select, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+input, textarea, select {
+  background: #080f1d;
+  color: white;
+  border: 1px solid #40536b;
+}
+
+textarea { min-height: 110px; }
+
+button {
+  background: #42d6c5;
+  color: #07131e;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.secondary {
+  background: #263b50;
+  color: white;
+}
+
+.card {
+  border: 1px solid #40536b;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.hidden { display: none; }
+
+.message {
+  color: #42d6c5;
+  overflow-wrap: anywhere;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 12px;
+}
+
+.stat {
+  background: #172b40;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: #42d6c5;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #f4f7fb;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
 <div class="logo">AL.</div>
 <p class="subtitle">Central AI Management System</p>
 
+<!-- ADMIN LOGIN -->
 <div id="loginPanel" class="panel">
-<h2>AI Manager Access</h2>
-<input id="email" type="email" placeholder="Administrator email">
-<input id="password" type="password" placeholder="Password">
-<button id="loginButton">Login</button>
-<p id="loginMessage" class="message"></p>
+  <h2>AI Manager Access</h2>
+  <input id="email" type="email" placeholder="Administrator email">
+  <input id="password" type="password" placeholder="Password">
+  <button id="loginButton">Login</button>
+  <p id="loginMessage" class="message"></p>
 </div>
 
+<!-- ADMIN DASHBOARD -->
 <div id="dashboard" class="hidden">
 
-<div class="panel">
-<h2>Central AI Manager</h2>
-<p id="adminEmail" class="subtitle"></p>
-<button id="refreshButton">Refresh Tasks</button>
-<button id="logoutButton" class="secondary">Sign Out</button>
+  <div class="panel">
+    <h2>Central AI Manager</h2>
+    <p id="adminEmail" class="subtitle"></p>
+    <button id="refreshButton">Refresh Tasks</button>
+    <button id="logoutButton" class="secondary">Sign Out</button>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="grid">
+    <div class="stat">
+      Total Tasks
+      <strong id="totalTasks">0</strong>
+    </div>
+    <div class="stat">
+      Pending
+      <strong id="pendingTasks">0</strong>
+    </div>
+    <div class="stat">
+      Completed
+      <strong id="completedTasks">0</strong>
+    </div>
+  </div>
+
+  <!-- AI TASK CREATION -->
+  <div class="panel">
+    <h2>AI Task Creation</h2>
+
+    <input id="taskTitle" placeholder="Task title">
+
+    <select id="division">
+      <option value="">Select Division</option>
+      <option>Digital & Creative</option>
+      <option>Technology & Software</option>
+      <option>AI & Automation</option>
+      <option>International B2B & Trade</option>
+      <option>Corporate & Business</option>
+      <option>Industrial & Technical</option>
+    </select>
+
+    <textarea id="taskDescription" placeholder="Describe the task"></textarea>
+
+    <button id="createTask">Create AI Task</button>
+    <p class="message" id="taskMessage"></p>
+  </div>
+
+  <!-- AI TASK MONITOR -->
+  <div class="panel">
+    <h2>AI Task Monitor</h2>
+    <div id="taskList">Loading tasks...</div>
+  </div>
+
+  <!-- AL AI INTELLIGENCE -->
+  <div class="panel">
+    <h2>AL AI Intelligence</h2>
+    <p class="subtitle">
+      AL Central AI Manager — Business Requirement Analysis
+    </p>
+
+    <textarea
+      id="aiRequirement"
+      placeholder="Enter a customer requirement for AI analysis..."
+    ></textarea>
+
+    <button id="runAI">Analyse with AL AI</button>
+
+    <p id="aiMessage" class="message"></p>
+
+    <div class="card">
+      <h3>AI Analysis Result</h3>
+      <pre id="aiResult">Your AI analysis will appear here.</pre>
+    </div>
+  </div>
+
 </div>
 
-<div class="grid">
-<div class="stat">Total Tasks<strong id="totalTasks">0</strong></div>
-<div class="stat">Pending<strong id="pendingTasks">0</strong></div>
-<div class="stat">Completed<strong id="completedTasks">0</strong></div>
-</div>
-
-<div class="panel">
-<h2>AI Task Creation</h2>
-
-<input id="taskTitle" placeholder="Task title">
-
-<select id="division">
-<option value="">Select Division</option>
-<option>Digital & Creative</option>
-<option>Technology & Software</option>
-<option>AI & Automation</option>
-<option>International B2B & Trade</option>
-<option>Corporate & Business</option>
-<option>Industrial & Technical</option>
-</select>
-
-<textarea id="taskDescription" placeholder="Describe the task"></textarea>
-
-<button id="createTask">Create AI Task</button>
-<p class="message" id="taskMessage"></p>
-</div>
-
-<div class="panel">
-<h2>AI Task Monitor</h2>
-<div id="taskList">Loading tasks...</div>
-</div>
-
-</div>
-
-<p class="message" id="mainMessage"></p>
+<p id="mainMessage" class="message"></p>
 </div>
 
 <script>
-const AL_SUPABASE_URL = "https://nkjdunpwirpmcnboqgei.supabase.co";
-const AL_SUPABASE_KEY = "sb_publishable_gHEFasX69q78OuUBaOfTlA_gEud-gxN";
+const AL_SUPABASE_URL =
+  "https://nkjdunpwirpmcnboqgei.supabase.co";
 
-const db = supabase.createClient(AL_SUPABASE_URL,AL_SUPABASE_KEY);
+const AL_SUPABASE_KEY =
+  "sb_publishable_gHEFasX69q78OuUBaOfTlA_gEud-gxN";
 
+const db = supabase.createClient(
+  AL_SUPABASE_URL,
+  AL_SUPABASE_KEY
+);
+
+// VERIFY ADMIN
 async function verifyAdmin(user) {
-const {data,error} = await db
-.from("admin_users")
-.select("user_id")
-.eq("user_id",user.id)
-.maybeSingle();
+  const { data, error } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
 
-if(error || !data) {
-document.getElementById("loginMessage").textContent =
-"Access denied. Administrator account required.";
-await db.auth.signOut();
-return false;
-}
-return true;
+  if (error || !data) {
+    document.getElementById("loginMessage").textContent =
+      "Access denied. Administrator account required.";
+
+    await db.auth.signOut();
+    return false;
+  }
+
+  return true;
 }
 
+// LOAD TASKS
 async function loadTasks() {
-const {data,error} = await db
-.from("ai_tasks")
-.select("*")
-.order("created_at",{ascending:false});
+  const { data, error } = await db
+    .from("ai_tasks")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-if(error) {
-document.getElementById("taskList").textContent = error.message;
-return;
-}
-
-document.getElementById("totalTasks").textContent = data.length;
-document.getElementById("pendingTasks").textContent =
-data.filter(t => t.status === "Pending").length;
-document.getElementById("completedTasks").textContent =
-data.filter(t => t.status === "Completed").length;
-
-const area = document.getElementById("taskList");
-area.innerHTML = "";
-
-if(data.length === 0) {
-area.textContent = "No AI tasks created yet.";
-return;
-}
-
-data.forEach(task => {
-const card = document.createElement("div");
-card.className = "card";
-
-const title = document.createElement("strong");
-title.textContent = task.task_title;
-
-const division = document.createElement("p");
-division.textContent = task.division;
-
-const description = document.createElement("p");
-description.textContent = task.task_description;
-
-const status = document.createElement("p");
-status.textContent = "Status: " + task.status;
-
-card.append(title,division,description,status);
-area.appendChild(card);
-});
-}
-
-async function openDashboard(user) {
-if(!await verifyAdmin(user)) return;
-
-document.getElementById("loginPanel").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-document.getElementById("adminEmail").textContent = user.email;
-
-await loadTasks();
-}
-
-document.getElementById("loginButton").addEventListener("click",async () => {
-document.getElementById("loginMessage").textContent = "Signing in...";
-
-const {data,error} = await db.auth.signInWithPassword({
-email:document.getElementById("email").value.trim(),
-password:document.getElementById("password").value
-});
-
-if(error) {
-document.getElementById("loginMessage").textContent = error.message;
-return;
-}
-
-await openDashboard(data.user);
-});
-
-document.getElementById("createTask").addEventListener("click",async () => {
-const title = document.getElementById("taskTitle").value.trim();
-const division = document.getElementById("division").value;
-const description = document.getElementById("taskDescription").value.trim();
-
-if(!title || !division || !description) {
-document.getElementById("taskMessage").textContent =
-"Please complete all fields.";
-return;
-}
-
-const {error} = await db.from("ai_tasks").insert({
-division:division,
-task_title:title,
-task_description:description
-});
-
-if(error) {
-document.getElementById("taskMessage").textContent = error.message;
-return;
-}
-
-document.getElementById("taskMessage").textContent =
-"AI task created successfully.";
-
-document.getElementById("taskTitle").value = "";
-document.getElementById("division").value = "";
-document.getElementById("taskDescription").value = "";
-
-await loadTasks();
-});
-
-document.getElementById("refreshButton").addEventListener("click",loadTasks);
-
-document.getElementById("logoutButton").addEventListener("click",async () => {
-await db.auth.signOut();
-location.reload();
-});
-
-db.auth.getSession().then(({data,error}) => {
-if(error) {
-document.getElementById("loginMessage").textContent = error.message;
-return;
-}
-if(data.session) openDashboard(data.session.user);
-});
-
-document.getElementById("runAI").addEventListener("click", async function () {
-  const requirement = document.getElementById("aiRequirement").value.trim();
-  const message = document.getElementById("aiMessage");
-  const resultBox = document.getElementById("aiResult");
-  const button = document.getElementById("runAI");
-
-  if (!requirement) {
-    message.textContent = "Please enter a business requirement.";
+  if (error) {
+    document.getElementById("taskList").textContent =
+      error.message;
     return;
   }
 
-  button.disabled = true;
-  message.textContent = "AL AI is analysing your requirement...";
-  resultBox.textContent = "";
+  document.getElementById("totalTasks").textContent =
+    data.length;
 
-  try {
-    const { data, error } = await db.functions.invoke("al-ai-core", {
-      body: { requirement: requirement }
+  document.getElementById("pendingTasks").textContent =
+    data.filter(t => t.status === "Pending").length;
+
+  document.getElementById("completedTasks").textContent =
+    data.filter(t => t.status === "Completed").length;
+
+  const area = document.getElementById("taskList");
+  area.innerHTML = "";
+
+  if (data.length === 0) {
+    area.textContent = "No AI tasks created yet.";
+    return;
+  }
+
+  data.forEach(task => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("strong");
+    title.textContent = task.task_title;
+
+    const division = document.createElement("p");
+    division.textContent = task.division;
+
+    const description = document.createElement("p");
+    description.textContent = task.task_description;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + task.status;
+
+    card.append(title, division, description, status);
+    area.appendChild(card);
+  });
+}
+
+// OPEN ADMIN DASHBOARD
+async function openDashboard(user) {
+  if (!await verifyAdmin(user)) return;
+
+  document.getElementById("loginPanel").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("adminEmail").textContent =
+    user.email || "";
+
+  await loadTasks();
+}
+
+// LOGIN
+document.getElementById("loginButton").addEventListener(
+  "click",
+  async function() {
+    const message = document.getElementById("loginMessage");
+    message.textContent = "Signing in...";
+
+    const { data, error } = await db.auth.signInWithPassword({
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value
     });
 
     if (error) {
-      throw error;
+      message.textContent = error.message;
+      return;
     }
 
-    if (!data || !data.success) {
-      throw new Error(data?.error || "AI analysis failed.");
+    await openDashboard(data.user);
+  }
+);
+
+// CREATE AI TASK
+document.getElementById("createTask").addEventListener(
+  "click",
+  async function() {
+    const title =
+      document.getElementById("taskTitle").value.trim();
+
+    const division =
+      document.getElementById("division").value;
+
+    const description =
+      document.getElementById("taskDescription").value.trim();
+
+    const message =
+      document.getElementById("taskMessage");
+
+    if (!title || !division || !description) {
+      message.textContent = "Please complete all fields.";
+      return;
     }
 
-    resultBox.textContent = data.analysis;
-    message.textContent = "Analysis completed successfully.";
+    const { error } = await db.from("ai_tasks").insert({
+      division: division,
+      task_title: title,
+      task_description: description
+    });
 
-  } catch (error) {
-    message.textContent = "Error: " + error.message;
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    message.textContent = "AI task created successfully.";
+
+    document.getElementById("taskTitle").value = "";
+    document.getElementById("division").value = "";
+    document.getElementById("taskDescription").value = "";
+
+    await loadTasks();
+  }
+);
+
+// REFRESH
+document.getElementById("refreshButton").addEventListener(
+  "click",
+  loadTasks
+);
+
+// LOGOUT
+document.getElementById("logoutButton").addEventListener(
+  "click",
+  async function() {
+    await db.auth.signOut();
+    location.reload();
+  }
+);
+
+// AL AI INTELLIGENCE
+document.getElementById("runAI").addEventListener(
+  "click",
+  async function() {
+    const requirement =
+      document.getElementById("aiRequirement").value.trim();
+
+    const message =
+      document.getElementById("aiMessage");
+
+    const resultBox =
+      document.getElementById("aiResult");
+
+    const button =
+      document.getElementById("runAI");
+
+    if (!requirement) {
+      message.textContent = "Please enter a requirement.";
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "AL AI is analysing...";
+    resultBox.textContent = "";
+
+    try {
+      const { data, error } = await db.functions.invoke(
+        "al-ai-core",
+        {
+          body: { requirement: requirement }
+        }
+      );
+
+      if (error) {
+        throw error;
+      }
+
+      if (!data || !data.success) {
+        throw new Error(
+          data && data.error
+            ? data.error
+            : "AI analysis failed."
+        );
+      }
+
+      resultBox.textContent = data.analysis;
+      message.textContent = "Analysis completed successfully.";
+
+    } catch (error) {
+      message.textContent = "Error: " + error.message;
+    }
+
+    button.disabled = false;
+  }
+);
+
+// RESTORE EXISTING SESSION
+db.auth.getSession().then(async function(result) {
+  if (result.error) {
+    document.getElementById("loginMessage").textContent =
+      result.error.message;
+    return;
   }
 
-  button.disabled = false;
+  if (result.data.session) {
+    await openDashboard(result.data.session.user);
+  }
 });
-  
 </script>
+
 </body>
-</html>
+  </html>
+  
