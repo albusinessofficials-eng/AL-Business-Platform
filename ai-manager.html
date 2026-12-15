@@ -315,16 +315,27 @@ async function openDashboard(user) {
 }
 
 // LOGIN
-document.getElementById("loginButton").addEventListener(
-  "click",
-  async function() {
-    const message = document.getElementById("loginMessage");
-    message.textContent = "Signing in...";
+window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("loginButton").addEventListener(
+    "click",
+    async function() {
+      const message = document.getElementById("loginMessage");
+      message.textContent = "Signing in...";
 
-    const { data, error } = await db.auth.signInWithPassword({
-      email: document.getElementById("email").value.trim(),
-      password: document.getElementById("password").value
-    });
+      const { data, error } = await db.auth.signInWithPassword({
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value
+      });
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      await openDashboard(data.user);
+    }
+  );
+
 
     if (error) {
       message.textContent = error.message;
@@ -334,7 +345,7 @@ document.getElementById("loginButton").addEventListener(
     await openDashboard(data.user);
   }
 );
-
+  });
 // CREATE AI TASK
 document.getElementById("createTask").addEventListener(
   "click",
