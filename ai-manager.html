@@ -225,6 +225,45 @@ return;
 }
 if(data.session) openDashboard(data.session.user);
 });
+
+document.getElementById("runAI").addEventListener("click", async function () {
+  const requirement = document.getElementById("aiRequirement").value.trim();
+  const message = document.getElementById("aiMessage");
+  const resultBox = document.getElementById("aiResult");
+  const button = document.getElementById("runAI");
+
+  if (!requirement) {
+    message.textContent = "Please enter a business requirement.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "AL AI is analysing your requirement...";
+  resultBox.textContent = "";
+
+  try {
+    const { data, error } = await db.functions.invoke("al-ai-core", {
+      body: { requirement: requirement }
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data || !data.success) {
+      throw new Error(data?.error || "AI analysis failed.");
+    }
+
+    resultBox.textContent = data.analysis;
+    message.textContent = "Analysis completed successfully.";
+
+  } catch (error) {
+    message.textContent = "Error: " + error.message;
+  }
+
+  button.disabled = false;
+});
+  
 </script>
 </body>
 </html>
